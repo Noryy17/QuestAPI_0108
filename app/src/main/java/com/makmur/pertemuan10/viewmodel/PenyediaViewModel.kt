@@ -2,6 +2,7 @@
 package com.makmur.pertemuan10.viewmodel
 
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
@@ -27,5 +28,7 @@ object PenyediaViewModel {
                 aplikasiDataSiswa().container.repositoryDataSiswa
             )
         }
+        initializer { DetailViewModel(savedStateHandle = this.createSavedStateHandle(),aplikasiDataSiswa().container.repositoryDataSiswa) }
+        initializer {EditViewModel(savedStateHandle = this.createSavedStateHandle(),aplikasiDataSiswa().container.repositoryDataSiswa)}
     }
 }
