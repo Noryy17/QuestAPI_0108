@@ -21,5 +21,9 @@ interface ServiceApiSiswa {
         @Body dataSiswa: DataSiswa
     ): Response<Void>
 
+    @GET("baca1Teman.php/{id}")
+    suspend fun getSatuSiswa(@Query("id") id: Int): DataSiswa
+
+
 
 }
